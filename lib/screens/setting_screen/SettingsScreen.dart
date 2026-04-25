@@ -25,11 +25,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text('Settings', style: AppTextStyles.heading2),
         centerTitle: true,
-        backgroundColor: AppColors.background,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         elevation: 0,
         scrolledUnderElevation: 0,
       ),
@@ -39,6 +39,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // ── Notifications ──────────────────────────
           _sectionHeader('Notifications'),
           _settingsCard(
+            context,
             children: [
               _switchTile(
                 icon: Icons.notifications_rounded,
@@ -73,6 +74,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // ── Appearance ─────────────────────────────
           _sectionHeader('Appearance'),
           _settingsCard(
+            context,
             children: [
               _switchTile(
                 icon: _settings.isDarkMode
@@ -97,6 +99,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // ── Data & Privacy ─────────────────────────
           _sectionHeader('Data & Privacy'),
           _settingsCard(
+            context,
             children: [
               _navTile(
                 icon: Icons.privacy_tip_outlined,
@@ -133,6 +136,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // ── About ──────────────────────────────────
           _sectionHeader('About'),
           _settingsCard(
+            context,
             children: [
               _navTile(
                 icon: Icons.info_outline_rounded,
@@ -201,12 +205,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   // ── Card wrapper ───────────────────────────────────────────────
-  Widget _settingsCard({required List<Widget> children}) {
+  Widget _settingsCard(BuildContext context, {required List<Widget> children}) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.border.withOpacity(0.6)),
+        border: Border.all(color: Theme.of(context).dividerColor),
         boxShadow: AppShadows.card,
       ),
       child: Column(children: children),

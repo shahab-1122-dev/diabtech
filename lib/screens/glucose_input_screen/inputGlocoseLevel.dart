@@ -148,7 +148,7 @@ class _InputglocoselevelState extends State<Inputglocoselevel> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text("Add Blood Glucose", style: AppTextStyles.heading2),
         centerTitle: true,

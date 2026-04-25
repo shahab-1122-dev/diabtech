@@ -41,12 +41,14 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: IndexedStack(index: _selectedIndex, children: _screens),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border(top: BorderSide(color: AppColors.border, width: 0.5)),
+          color: Theme.of(context).bottomNavigationBarTheme.backgroundColor,
+          border: Border(
+            top: BorderSide(color: Theme.of(context).dividerColor, width: 0.5),
+          ),
         ),
         child: BottomNavigationBar(
           currentIndex: _selectedIndex,
@@ -196,7 +198,6 @@ class _DashboardTabState extends State<_DashboardTab> {
 
   @override
   void initState() {
-    
     super.initState();
     glucoseBox = Hive.box<GlucoseModel>('glucoseBox');
   }
